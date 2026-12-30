@@ -1,8 +1,11 @@
 
-name: My First GitHub Actions CI
+
+name: Website CI
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
 
 jobs:
@@ -15,12 +18,12 @@ jobs:
 
       - name: Check HTML file
         run: test -f index.html
-        
-      - name: Intentional failure test
-        run: |
-          echo "Testing failure handling..."
-          exit 0
 
+      - name: Check CSS file
+        run: test -f style.css
+
+      - name: Check CSS link in HTML
+        run: grep -q 'href="style.css"' index.html
 
       - name: Print success
-        run: echo "My first GitHub Actions workflow is working!"
+        run: echo "HTML and CSS validation passed!"
